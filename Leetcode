@@ -2,7 +2,7 @@
 daily problem of the day questions solution is here which i solved by  my own . 
 
 QUESTION 1 :-
-class Solution {
+class Solution { 
 public:
     int maximumSaleItems(vector<vector<int>>& items, int budget) {
         int n = items.size();
