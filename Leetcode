@@ -3,6 +3,58 @@ daily problem of the day questions solution is here which i solved by  my own .
 
 QUESTION 1 :-
 class Solution {
+public:
+    int maximumSaleItems(vector<vector<int>>& items, int budget) {
+        int n = items.size();
+
+        vector<int> cnt(n + 1);
+
+        // count factors
+        for (auto &x : items) {
+            cnt[x[0]]++;
+        }
+
+        // number of items divisible by each factor
+        vector<int> gain(n + 1);
+
+        for (int i = 1; i <= n; i++) {
+            if (cnt[i]) {
+                for (int j = i; j <= n; j += i) {
+                    gain[i] += cnt[j];
+                }
+                gain[i]--; // cannot get itself free
+            }
+        }
+
+        // sort by price
+        sort(items.begin(), items.end(),
+             [](auto &a, auto &b) {
+                 return a[1] < b[1];
+             });
+
+        int ans = 0;
+        int minPrice = items[0][1];
+
+        for (auto &item : items) {
+            int factor = item[0];
+            int price = item[1];
+
+            // only useful if buying gives extra value
+            if (gain[factor] > 0 && price < 2 * minPrice) {
+                int take = min({gain[factor], budget / price});
+
+                ans += take * 2;
+                budget -= take * price;
+            }
+        }
+
+        // remaining money: buy cheapest item
+        ans += budget / minPrice;
+
+        return ans;
+    }
+};
+class Solution {
     int maxProduct(int n) { 
 
         // Stores the largest digit found so far 
