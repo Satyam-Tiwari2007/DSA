@@ -10,7 +10,7 @@ public:
                 ans.push_back(depth % 2);
             } else {
                 ans.push_back(depth % 2);   
-                depth--;
+                depth--; 
             } 
         }
  
