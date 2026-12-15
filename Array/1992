@@ -1,0 +1,41 @@
+class Solution {
+public:
+    int m, n;
+    
+    void dfs(vector<vector<int>>& land, int r, int c, int &br, int &bc) {
+        if (r < 0 || c < 0 || r >= m || c >= n || land[r][c] == 0)
+            return;
+        
+        land[r][c] = 0; // mark visited
+        
+        br = max(br, r);
+        bc = max(bc, c);
+        
+        dfs(land, r + 1, c, br, bc);
+        dfs(land, r - 1, c, br, bc);
+        dfs(land, r, c + 1, br, bc);
+        dfs(land, r, c - 1, br, bc);
+    }
+    
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+        m = land.size();
+        n = land[0].size();
+        
+        vector<vector<int>> ans;
+        
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                
+                if (land[i][j] == 1) {
+                    int br = i, bc = j;
+                    
+                    dfs(land, i, j, br, bc);
+                    
+                    ans.push_back({i, j, br, bc});
+                }
+            }
+        }
+        
+        return ans;
+    }
+};
